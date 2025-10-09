@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Subrahmanya Shetty — Digital Portfolio</title>
+<meta name="description" content="Portfolio of Subrahmanya Shetty — Credit Risk Manager | Risk & Analytics | Portfolio Management" />
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#4f46e5;
+  --glass:rgba(255,255,255,0.03);
+  --glass-2:rgba(255,255,255,0.02);
+  --radius:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  height:100%;
+  font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+  color:#e6eef6;
+  background:linear-gradient(180deg,#061022 0%,#071428 60%);
+  -webkit-tap-highlight-color:transparent;
+}
+a{color:inherit;text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+
+/* Header */
+header{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+  text-align:left;
+}
+.avatar{
+  width:110px;height:110px;
+  border-radius:18px;
+  flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),#06b6d4);
+  display:grid;place-items:center;
+  font-weight:800;color:white;font-size:34px;
+  box-shadow:0 8px 25px rgba(10,12,20,0.6);
+}
+.hdr-info{flex:1;min-width:250px}
+.name{font-size:28px;font-weight:800}
+.title{margin:6px 0;color:var(--muted);font-weight:600}
+.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{
+  background:var(--glass);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:13px;
+  color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px;
+  line-height:1.4;
+}
+
+/* layout */
+.grid{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:20px;
+}
+@media(max-width:960px){
+  .grid{grid-template-columns:1fr}
+  .avatar{width:90px;height:90px;font-size:26px}
+  header{flex-direction:column;align-items:flex-start;text-align:left}
+}
+
+/* card styling */
+.card{
+  background:linear-gradient(180deg,var(--card),#071229);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:0 6px 24px rgba(5,8,15,0.6);
+}
+.section-title{font-size:14px;color:var(--muted);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skill{background:var(--glass-2);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.05);color:var(--muted)}
+
+/* Right content */
+.hero-card{display:flex;flex-direction:column;gap:12px}
+.about{margin:12px 0;color:var(--muted);line-height:1.6}
+
+.timeline{display:flex;flex-direction:column;gap:12px}
+.job{
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,0.02));
+  padding:12px;border-radius:12px;position:relative;
+}
+.job h4{margin:0;font-size:16px}
+.job .meta{font-size:13px;color:var(--muted);margin-top:6px}
+.job ul{margin:8px 0 0 18px;color:var(--muted);padding-left:0;line-height:1.5}
+.timeline .job:before{
+  content:'';position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:50%;background:var(--accent);
+}
+
+/* Buttons */
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{
+  background:linear-gradient(90deg,var(--accent),#06b6d4);
+  padding:10px 16px;
+  border-radius:10px;
+  color:white;font-weight:700;
+  border:none;cursor:pointer;
+  transition:transform .2s;
+}
+.btn:hover{transform:scale(1.05)}
+.btn.ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.08);
+}
+footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+
+/* floating theme button */
+.fab{
+  position:fixed;right:20px;bottom:20px;
+  background:var(--accent);
+  width:54px;height:54px;border-radius:999px;
+  display:grid;place-items:center;
+  color:white;font-weight:800;
+  box-shadow:0 8px 30px rgba(79,70,229,0.24);
+  cursor:pointer;
+}
+
+/* Responsive typography & padding for phones */
+@media(max-width:600px){
+  .container{padding:14px}
+  .name{font-size:22px}
+  .title{font-size:13px}
+  .chip{font-size:12px;padding:6px 10px}
+  .btn{padding:8px 12px;font-size:13px}
+  .card{padding:14px}
+}
+html{scroll-behavior:smooth}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <header>
+    <div class="avatar">SS</div>
+    <div class="hdr-info">
+      <h1 class="name">Subrahmanya Shetty</h1>
+      <div class="title">Credit Risk Manager • Risk & Analytics • Portfolio Management</div>
+      <div class="contact">
+        <div class="chip">📍 Bangalore, Karnataka</div>
+        <div class="chip">✉️ <span id="email">subramanyashetty007@gmail.com</span> <button class="btn ghost" style="padding:4px 8px" onclick="copyEmail()">Copy</button></div>
+        <div class="chip">📞 +91 85533 36233</div>
+        <a class="chip" href="https://www.linkedin.com/in/subrahmanya-shetty-b038a3223/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <div class="controls">
+        <button class="btn" onclick="downloadCV()">Download CV (2025)</button>
+      </div>
+      <div style="margin-top:8px;color:var(--muted);font-size:13px;text-align:right">Updated: 2025</div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Left panel -->
+    <aside>
+      <div class="card">
+        <div class="section-title">Profile</div>
+        <div style="font-weight:600">Results-driven Credit Manager with 8+ years of experience in credit assessment, underwriting, risk evaluation, and portfolio quality management. Skilled at collaboration, audit compliance, and process improvements.</div>
+        <hr style="border:none;height:12px">
+        <div class="section-title">Key strengths</div>
+        <div class="skills">
+          <span class="skill">Credit Assessment</span>
+          <span class="skill">Underwriting</span>
+          <span class="skill">Portfolio Management</span>
+          <span class="skill">Risk Analysis</span>
+          <span class="skill">KYC & CPV Coordination</span>
+          <span class="skill">Audit & Compliance</span>
+          <span class="skill">Collections</span>
+          <span class="skill">Process Optimization</span>
+        </div>
+        <hr style="border:none;height:12px">
+        <div class="section-title">Quick facts</div>
+        <div class="stat"><div>Experience</div><div>8+ years</div></div>
+        <div class="stat"><div>Degree</div><div>B.Com — Karnatak University</div></div>
+        <div class="stat"><div>Languages</div><div>English, Kannada, Hindi</div></div>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="card">
+        <div class="section-title">Education</div>
+        <div style="font-weight:700">B.Com — Karnatak University, Dharwad</div>
+        <div style="color:var(--muted);margin-top:6px">Fatima Degree College, Hubli — 2015</div>
+        <hr style="border:none;height:12px">
+        <div class="section-title">Personal</div>
+        <div style="color:var(--muted);line-height:1.6">DOB: 6 Nov 1993<br>Marital Status: Married<br>Nationality: Indian</div>
+      </div>
+    </aside>
+
+    <!-- Right panel -->
+    <section>
+      <div class="card hero-card">
+        <div style="flex:1">
+          <div style="font-size:15px;color:var(--muted);font-weight:700">Summary</div>
+          <p class="about">Credit Manager experienced in underwriting business and personal loans for banks and NBFCs. Proven record in maintaining asset quality, coordinating CPV and sales teams, and ensuring compliance while improving TAT and reducing defaults.</p>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card">
+        <div class="section-title">Experience</div>
+        <div class="timeline">
+          <div class="job">
+            <h4>Kisetsu Saison Finance (India) Pvt. Ltd — Credit Manager (Business Loan)</h4>
+            <div class="meta">Feb 2024 – Present • Bangalore</div>
+            <ul>
+              <li>Evaluate & underwrite business loan applications per company policies.</li>
+              <li>Assess borrower financials and business viability.</li>
+              <li>Handle 9MOB collections and verification.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <h4>Tata Capital Financial Services Ltd — Credit Manager</h4>
+            <div class="meta">Jul 2023 – Jan 2024</div>
+            <ul>
+              <li>Reviewed personal loan proposals; ensured audit & regulatory compliance.</li>
+              <li>Coordinated with CPV agencies to maintain service levels.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <h4>IndusInd Bank Ltd — Deputy Manager (Credit)</h4>
+            <div class="meta">Nov 2021 – Jul 2023</div>
+            <ul>
+              <li>Underwrote personal loans, improved data accuracy, reduced TAT.</li>
+              <li>Maintained portfolio quality and audit compliance.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <h4>HDFC Bank Ltd — Assistant Credit Manager</h4>
+            <div class="meta">Jan 2020 – Oct 2021</div>
+            <ul>
+              <li>Underwrote personal loan cases, coordinated CPV, ensured documentation standards.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <h4>Aptus Value Housing Finance Ltd — Credit Officer</h4>
+            <div class="meta">Jan 2019 – Jan 2020</div>
+            <ul><li>Handled housing loan applications; trained branch sales officers on policy/process.</li></ul>
+          </div>
+          <div class="job">
+            <h4>Muthoot Capital Services Ltd — Senior Credit Executive</h4>
+            <div class="meta">Nov 2016 – Dec 2018</div>
+            <ul><li>Processed two-wheeler loans ensuring compliance and TAT adherence.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card">
+        <div class="section-title">Projects & Impact</div>
+        <ul style="color:var(--muted);line-height:1.6;margin-left:18px;">
+          <li>Reduced early defaults at Aptus by stricter verification and training branch officers.</li>
+          <li>Improved accuracy & reduced underwriting TAT at IndusInd using QA checklist.</li>
+        </ul>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card">
+        <div class="section-title">Education & Certifications</div>
+        <div style="color:var(--muted);line-height:1.6">
+          <strong>B.Com — Karnatak University, Dharwad (2015)</strong><br>
+          PUC — Department of Pre-University Education, Karnataka (2012)<br>
+          SSLC — KSEEB, Bangalore (2010)
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card">
+        <div class="section-title">Footer & Actions</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <button class="btn" onclick="emailMe()">Email Me</button>
+          <button class="btn ghost" onclick="scrollToTop()">Back to top</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="fab" title="Toggle theme" onclick="toggleTheme()">☼</div>
+
+<script>
+function copyEmail(){
+  const txt=document.getElementById('email').textContent.trim();
+  navigator.clipboard.writeText(txt).then(()=>alert('Email copied: '+txt))
+  .catch(()=>prompt('Copy email',txt));
+}
+function downloadCV(){
+  window.open('Subrahmanya_Shetty_CV_2025.pdf','_blank');
+}
+function emailMe(){
+  const email=document.getElementById('email').textContent.trim();
+  window.location='mailto:'+email+'?subject=Opportunity&body=Hi%20Subrahmanya,';
+}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+function toggleTheme(){
+  const r=document.documentElement;
+  if(r.style.getPropertyValue('--bg')==='#0f1724'){
+    r.style.setProperty('--bg','#f6f7fb');
+    r.style.setProperty('--card','#ffffff');
+    r.style.setProperty('--muted','#566169');
+    r.style.setProperty('--accent','#0b6eff');
+    document.body.style.background='linear-gradient(180deg,#f6f7fb 0%, #eaeef7 60%)';
+    document.body.style.color='#0b1220';
+  } else {
+    r.style.setProperty('--bg','#0f1724');
+    r.style.setProperty('--card','#0b1220');
+    r.style.setProperty('--muted','#9aa4b2');
+    r.style.setProperty('--accent','#4f46e5');
+    document.body.style.background='linear-gradient(180deg,#061022 0%, #071428 60%)';
+    document.body.style.color='#e6eef6';
+  }
+}
+</script>
+</body>
+</html>
